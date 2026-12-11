@@ -1,29 +1,27 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
-	<PropertyGroup>
-		<TargetFramework>net6.0</TargetFramework>
-		<Nullable>enable</Nullable>
-		<ImplicitUsings>enable</ImplicitUsings>
-	</PropertyGroup>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
 
-	<ItemGroup>
-	  <Compile Remove="Data\Base\AccessPermission.cs" />
-	  <Compile Remove="Data\Base\ErrorDetails.cs" />
-	  <Compile Remove="Data\Base\FileDetails.cs" />
-	  <Compile Remove="Data\Base\FileManagerDirectoryContent.cs" />
-	  <Compile Remove="Data\Base\FileManagerParams.cs" />
-	</ItemGroup>
+  <ItemGroup>
+	<Compile Remove="Data\Base\AccessPermission.cs" />
+	<Compile Remove="Data\Base\ErrorDetails.cs" />
+	<Compile Remove="Data\Base\FileDetails.cs" />
+	<Compile Remove="Data\Base\FileManagerDirectoryContent.cs" />
+	<Compile Remove="Data\Base\FileManagerParams.cs" />
+  </ItemGroup>
 
-	<ItemGroup>
-		<PackageReference Include="Syncfusion.Blazor.FileManager" Version="20.4.0.43" />
-		<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="3.1.3" />
-		<PackageReference Include="Syncfusion.Blazor.Navigations" Version="20.4.0.43" />
-		<PackageReference Include="Syncfusion.Blazor.PdfViewer" Version="20.4.0.43" />
-		<PackageReference Include="Syncfusion.Blazor.PdfViewerServer.Windows" Version="20.4.0.43" />
-		<PackageReference Include="Syncfusion.Blazor.Popups" Version="20.4.0.43" />
-		<PackageReference Include="Syncfusion.Blazor.Themes" Version="20.4.0.43" />
-		<PackageReference Include="Syncfusion.Blazor.WordProcessor" Version="20.4.0.43" />
-	</ItemGroup>
-
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="Syncfusion.Blazor.FileManager" Version="35.2.17" />
+    <PackageReference Include="Syncfusion.Blazor.Navigations" Version="35.2.17" />
+    <PackageReference Include="Syncfusion.Blazor.Popups" Version="35.2.17" />
+    <PackageReference Include="Syncfusion.Blazor.SfPdfViewer" Version="35.2.17" />
+    <PackageReference Include="Syncfusion.Blazor.Themes" Version="35.2.17" />
+    <PackageReference Include="Syncfusion.Blazor.WordProcessor" Version="35.2.17" />
+  </ItemGroup>
 
 </Project>

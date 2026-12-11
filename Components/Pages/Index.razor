@@ -1,5 +1,6 @@
 ﻿@page "/"
 @using System.Text.Json;
+@inject IWebHostEnvironment WebHostEnvironment
 
 <PageTitle>Preview PDF and Word file using Blazor PDF Viewer and Word Editor from File Manager</PageTitle>
 <div class="controlregion">
@@ -17,7 +18,7 @@
             <Header> @DialogTitle </Header>
             <Content>
                 <div style="display:@PdfVisible">
-                    <SfPdfViewerServer DocumentPath="@DocumentPath" Height="500px" Width="1060px"></SfPdfViewerServer>
+                    <SfPdfViewer2 DocumentPath="@DocumentPath" Height="500px" Width="1060px"></SfPdfViewer2>
                 </div>
                 <div style="display:@DocVisible">
                     <SfDocumentEditorContainer @ref="documentEditorContainer" EnableToolbar="true">
@@ -37,29 +38,30 @@
     private string DocVisible { get; set; } = "none";
     private string DialogTitle { get; set; } = "Preview a File";
     private string DialogContent { get; set; } = string.Empty;
-    SfDocumentEditorContainer documentEditorContainer;
+    private SfDocumentEditorContainer? documentEditorContainer;
 
-    private void OpenFilePreview(FileOpenEventArgs<FileManagerDirectoryContent> args)
+    private async Task OpenFilePreview(FileOpenEventArgs<FileManagerDirectoryContent> args)
     {
         if (!string.IsNullOrEmpty(args.FileDetails.Type))
             this.IsDialogVisible = true;
         else
             this.IsDialogVisible = false;
-        if (args.FileDetails.Type == ".pdf")
+        string fileExtension = args.FileDetails.Type?.ToLowerInvariant() ?? string.Empty;
+        if (fileExtension == ".pdf")
         {
             DialogTitle = "Preview PDF file : " + args.FileDetails.Name;
             PdfVisible = "block";
             DocVisible = "none";
             DialogContent = string.Empty;
-            DocumentPath = "wwwroot\\Files" + args.FileDetails.FilterPath + args.FileDetails.Name;
+            DocumentPath = GetWebFilePath(args.FileDetails);
         }
-        else if (args.FileDetails.Type == ".docx")
+        else if (fileExtension == ".docx")
         {
             DialogTitle = "Preview Word file : " + args.FileDetails.Name;
             DocVisible = "block";
             PdfVisible = "none";
             DialogContent = string.Empty;
-            this.OpenDocumentEditor("wwwroot\\Files" + args.FileDetails.FilterPath + args.FileDetails.Name);
+            await OpenDocumentEditorAsync(GetPhysicalFilePath(args.FileDetails));
         }
         else
         {
@@ -71,7 +73,26 @@
         }
     }
 
-    public void OpenDocumentEditor(string filePath)
+    private string GetRelativeFilePath(FileManagerDirectoryContent fileDetails)
+    {
+        string filterPath = fileDetails.FilterPath?.Trim().TrimStart('/', '\\') ?? string.Empty;
+        return string.IsNullOrEmpty(filterPath)
+            ? fileDetails.Name
+            : string.Join("/", new[] { filterPath.TrimEnd('/', '\\'), fileDetails.Name }.Where(path => !string.IsNullOrEmpty(path)));
+    }
+
+    private string GetWebFilePath(FileManagerDirectoryContent fileDetails)
+    {
+        return "Files/" + GetRelativeFilePath(fileDetails).Replace("\\", "/");
+    }
+
+    private string GetPhysicalFilePath(FileManagerDirectoryContent fileDetails)
+    {
+        string relativePath = GetRelativeFilePath(fileDetails).Replace('/', Path.DirectorySeparatorChar);
+        return Path.Combine(WebHostEnvironment.WebRootPath, "Files", relativePath);
+    }
+
+    public async Task OpenDocumentEditorAsync(string filePath)
     {
         if (documentEditorContainer != null)
         {
@@ -79,18 +100,12 @@
             {
                 WordDocument document = WordDocument.Load(fileStream, ImportFormatType.Docx);
                 string json = JsonSerializer.Serialize(document);
-                document.Dispose();
-                //To observe the memory go down, null out the reference of document variable.
-                document = null;
-                //editor = documentEditorContainer.DocumentEditor;
-                documentEditorContainer.DocumentEditor.OpenAsync(json);
-                //To observe the memory go down, null out the reference of json variable.
-                json = null;
+                await documentEditorContainer.DocumentEditor.OpenAsync(json);
             }
         }
     }
 
-    public async void DialogOpenedHandler(OpenEventArgs args)
+    public async Task DialogOpenedHandler(OpenEventArgs args)
     {
         if (DocVisible == "block" && documentEditorContainer != null)
             await documentEditorContainer.ResizeAsync();

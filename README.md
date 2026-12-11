@@ -1,70 +1,89 @@
-# Preview PDF and Word files with Blazor File Manager
+# Blazor-FileManager-Word-PDF
 
-**Repository Description**  
-This repository provides a Blazor sample that demonstrates how to **preview PDF and Word documents** using the Syncfusion **Blazor File Manager** component, with the preview experience implemented through the **Blazor Dialog** component.
+## Overview
 
-The sample focuses on integrating document preview functionality within a Blazor web application, allowing users to view supported file formats directly from the File Manager interface.
+This sample demonstrates how to preview PDF and Word documents within a Blazor Web App using the Syncfusion [Blazor File Manager](https://www.syncfusion.com/blazor-components/blazor-file-manager).
 
-## Project Overview
-The purpose of this project is to help developers understand how to implement preview support for PDF and Word files in the Syncfusion Blazor File Manager. It illustrates how File Manager interactions can be combined with dialog‑based UI elements to display document previews in a user‑friendly manner.
+The sample allows users to browse files through the File Manager and open supported PDF or Word documents in a dialog. The PDF viewer renders PDF files, while the Word Processor loads and displays Word documents in the browser.
 
-## Features
-- Integration of Syncfusion **Blazor File Manager**
-- Preview **PDF** and **Word** documents
-- Use of **Blazor Dialog** for rendering file previews
-- Smooth, in‑app document viewing experience
-- Blazor‑based web application setup
+## Key Features
+
+- Integrates the Syncfusion Blazor File Manager component in a Blazor Web App.
+- Previews PDF documents using the `SfPdfViewerServer` component.
+- Opens Word documents using the `SfDocumentEditorContainer` component.
+- Uses the `SfDialog` component for an in-app document preview experience.
+- Displays PDF and Word documents selected from the File Manager in the dialog.
+- Supports file and folder operations through `FileManagerController.cs` and `PhysicalFileProvider.cs`.
+- Includes PDF, Word, image, audio, video, and spreadsheet sample files in the `wwwroot/Files` directory.
 
 ## Prerequisites
-Ensure the following requirements are met before running this project:
-- Visual Studio 2022
-- .NET SDK compatible with Blazor
-- Valid Syncfusion license key
 
-## System Requirements
-- Refer to the official Syncfusion system requirements documentation:  
-https://blazor.syncfusion.com/documentation/system-requirements
+- [Visual Studio 2022](https://visualstudio.microsoft.com/vs/) or [Visual Studio Code](https://code.visualstudio.com/)
+- [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
 
-## Installation and Running the Project
-To run this application, follow these steps:
-1. Download or clone the source code from this repository.
-2. Open the solution file in **Visual Studio 2022**.
-3. Rebuild the solution to restore the required NuGet packages.
-4. Obtain and register a Syncfusion license key:  
-   https://blazor.syncfusion.com/documentation/getting-started/license-key/overview
-5. Run the project.
+## How to Run the Project
+
+**Visual Studio 2022**
+
+1. Clone or download this repository.
+2. Open the following solution file:
+
+   `Blazor_FileManager_Word_PDF.sln`
+
+3. Restore NuGet packages.
+4. Build the project.
+5. Run the application using `Ctrl+F5`.
+
+**Visual Studio Code**
+
+1. Open the repository folder in Visual Studio Code.
+2. Open a terminal and navigate to the project directory where the `Blazor_FileManager_Word_PDF.csproj` file is located.
+3. Restore the required packages:
+
+```bash
+dotnet restore
+```
+
+4. Run the application:
+
+```bash
+dotnet run
+```
+
+5. Open the local URL displayed in the terminal after the application starts.
 
 ## Usage
-After launching the application, use the Blazor File Manager to browse files. Selecting a supported PDF or Word document opens a dialog that displays a preview of the selected file.
 
-This approach is useful for:
-- Document review workflows
-- In‑browser previewing without full downloads
-- File management systems with preview support
+The File Manager displays files from the `wwwroot/Files` directory. Select a supported PDF or Word document to open its preview in the dialog.
+
+Supported preview behavior:
+
+- PDF files are rendered in the Blazor PDF Viewer.
+- Word files are opened in the Blazor Word Processor.
+- Unsupported file types display an unavailable-preview message.
 
 ## Configuration
-The preview behavior is configured within the Blazor application by:
-- Handling File Manager interactions
-- Opening a Blazor Dialog for supported file types
-- Rendering document content inside the dialog component
 
-## Documentation
-- **General Syncfusion documentation:**  
-  https://help.syncfusion.com/
-- **Blazor Introduction:**  
-  https://blazor.syncfusion.com/documentation/introduction
-- **Blazor File Manager – Getting Started:**  
-  https://blazor.syncfusion.com/documentation/file-manager/getting-started-with-web-app
+The preview behavior is implemented in `Components/Pages/Index.razor`. File Manager operations are handled by `Controllers/FileManagerController.cs` and `Data/PhysicalFileProvider.cs`.
 
-## Additional Resources
-- Syncfusion Blazor File Manager product overview:  
-  https://www.syncfusion.com/blazor-components/blazor-file-manager
+The sample files are stored in the `wwwroot/Files` directory and can be replaced or extended with application-specific files.
 
-## Troubleshooting
-- Ensure the Syncfusion license key is registered correctly.
-- Verify supported file formats (PDF, Word) are available.
-- Rebuild the solution if dependency issues occur.
-- Check browser console logs for runtime errors.
+## Project Structure
 
-## Support
-For detailed API references, file preview customization, and advanced Blazor File Manager scenarios, refer to the Syncfusion Blazor documentation links provided above.
+`Components/Pages/Index.razor` - Hosts the File Manager, Dialog, PDF Viewer, and Word Processor components.
+
+`Controllers/FileManagerController.cs` - Processes File Manager operations.
+
+`Data/PhysicalFileProvider.cs` - Provides physical file system operations for the sample.
+
+`wwwroot/Files` - Contains the sample files available in the File Manager.
+
+## Support and Feedback
+
+- For general product questions, visit the [Syncfusion Community Forum](https://www.syncfusion.com/forums) or [Syncfusion Support](https://www.syncfusion.com/support).
+- To report an issue specific to this sample, open a GitHub issue in this repository.
+- File Manager documentation: [Getting started with File Manager](https://help.syncfusion.com/file-manager-sdk/blazor/getting-started-with-web-app)
+
+## License
+
+This is a Syncfusion sample project provided to demonstrate product usage. Review the [Syncfusion license terms](https://www.syncfusion.com/sales/pricing) before using Syncfusion components in your own applications.
